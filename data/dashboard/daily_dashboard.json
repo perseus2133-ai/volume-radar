@@ -11,41 +11,9 @@
    "AVOID": 0
   },
   "analyzed": 10,
-  "strong_sectors": [
-   {
-    "sector": "건축제품",
-    "avg_ret": 0.6,
-    "n": 11
-   },
-   {
-    "sector": "식품과기본식료품소매",
-    "avg_ret": 0.47,
-    "n": 6
-   },
-   {
-    "sector": "부동산",
-    "avg_ret": 0.26,
-    "n": 6
-   }
-  ],
-  "weak_sectors": [
-   {
-    "sector": "생명보험",
-    "avg_ret": -4.49,
-    "n": 3
-   },
-   {
-    "sector": "출판",
-    "avg_ret": -2.91,
-    "n": 7
-   },
-   {
-    "sector": "우주항공과국방",
-    "avg_ret": -2.5,
-    "n": 33
-   }
-  ],
-  "sector_note": "2026-10-13 기준 전 종목",
+  "strong_sectors": [],
+  "weak_sectors": [],
+  "sector_note": "섹터 데이터 없음",
   "top_picks": [
    {
     "name": "심텍",
