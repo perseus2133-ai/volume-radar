@@ -52,6 +52,11 @@ RAW_DIR = os.path.join(OPT_DIR, 'raw')
 DATASET = os.path.join(OPT_DIR, 'component_data.csv')
 
 API = 'https://api.github.com/repos/perseus2133-ai/ai2/commits'
+def _ai2_headers():
+    from radar_core import ai2_headers
+    return ai2_headers()
+
+
 RAW_URL = 'https://raw.githubusercontent.com/perseus2133-ai/ai2/{sha}/data/consensus_data.csv'
 
 TOP_PER_DAY = 200          # 데이터셋에 담을 일별 상위 종목 수
@@ -90,7 +95,7 @@ def _fetch_day_csv(day: str, sha: str) -> pd.DataFrame | None:
     if os.path.exists(cache):
         return pd.read_csv(cache, dtype={'종목코드': str}, compression='gzip')
     r = requests.get(RAW_URL.format(sha=sha), timeout=60,
-                     headers={'User-Agent': 'volume-radar'})
+                     headers=_ai2_headers())
     if r.status_code != 200:
         logger.warning('%s: CSV 다운로드 실패(%s)', day, r.status_code)
         return None
@@ -102,7 +107,7 @@ def _fetch_day_csv(day: str, sha: str) -> pd.DataFrame | None:
 def _commit_map() -> dict[str, str]:
     import requests
     r = requests.get(API, params={'path': 'data/consensus_data.csv', 'per_page': 80},
-                     timeout=30, headers={'User-Agent': 'volume-radar'})
+                     timeout=30, headers=_ai2_headers())
     r.raise_for_status()
     out: dict[str, str] = {}
     for c in r.json():
