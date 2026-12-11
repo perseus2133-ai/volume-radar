@@ -41,6 +41,15 @@ ACC_WINDOW = 10      # 누적 윈도우 (거래일)
 MIN_GROWTH = 20.0    # 실적 필터: 최대성장률(매출 or 영업이익) 하한 (%)
 
 
+def ai2_headers():
+    """ai2 레포(비공개) 접근용 헤더. AI2_TOKEN(읽기 전용 토큰)이 있으면 인증을 붙인다."""
+    h = {'User-Agent': 'volume-radar'}
+    token = os.environ.get('AI2_TOKEN')
+    if token:
+        h['Authorization'] = f'token {token}'
+    return h
+
+
 def now_kst():
     return datetime.datetime.utcnow() + KST_OFFSET
 
@@ -49,7 +58,7 @@ def now_kst():
 # 데이터 로드/저장
 # ============================================================
 def fetch_ai2_csv(url=AI2_RAW):
-    r = requests.get(url, timeout=30, headers={'User-Agent': 'volume-radar'})
+    r = requests.get(url, timeout=30, headers=ai2_headers())
     r.raise_for_status()
     df = pd.read_csv(io.StringIO(r.content.decode('utf-8-sig')), dtype={'종목코드': str})
     df['종목코드'] = df['종목코드'].astype(str).str.zfill(6)
